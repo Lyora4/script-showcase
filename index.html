@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Script Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-code"></i>
+                <h1>Roblox Script Hub</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-category="all">All Scripts</a>
+                <a href="#" class="nav-link" data-category="fe">FE</a>
+                <a href="#" class="nav-link" data-category="ss">Server Side</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Script Hub</h1>
+                <p class="hero-subtitle">The Best Free Hub XD</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalScripts">0</span>
+                        <span class="stat-label">Total Scripts</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="feScripts">0</span>
+                        <span class="stat-label">FE Scripts</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="ssScripts">0</span>
+                        <span class="stat-label">Server Side</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Search and Filter -->
+            <div class="filter-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari script...">
+                </div>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="newest">Latest</option>
+                        <option value="oldest">Older</option>
+                        <option value="popular">On Top</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Scripts Grid -->
+            <div class="scripts-grid" id="scriptsGrid">
+                <!-- Script cards will be generated here -->
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Loading script...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-code"></i>
+                <h3>Script Not Fount</h3>
+                <p>Try changing the search or filter used.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Script Title</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <iframe 
+                        id="youtubePlayer" 
+                        width="100%" 
+                        height="400" 
+                        src="" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-meta">
+                        <span class="category-badge" id="modalCategory">FE</span>
+                        <span class="posted-by">Posted by: <strong id="modalAuthor">Username</strong></span>
+                        <span class="video-views"><i class="fas fa-eye"></i> <span id="modalViews">0</span> views</span>
+                    </div>
+                    <div class="video-description">
+                        <p id="modalDescription">Script description...</p>
+                    </div>
+                    <div class="video-actions">
+                        <button class="btn btn-secondary" onclick="showcase.copyScriptCode()">
+                            <i class="fas fa-copy"></i>
+                            Copy Code
+                        </button>
+                        <a href="#" class="btn btn-youtube" id="youtubeLink" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                            Watch on YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
